@@ -12,6 +12,50 @@
     });
   }
 
+  // SBU dropdown: opens on hover (desktop) or click; each SBU expands like an accordion
+  var dd = document.querySelector('.nav-dd');
+  if (dd) {
+    var ddToggle = dd.querySelector('.nav-dd-toggle');
+    var groupToggles = dd.querySelectorAll('.dd-group-toggle');
+    var hoverable = window.matchMedia('(hover: hover) and (min-width: 1041px)');
+    var closeTimer;
+
+    function setGroup(btn, open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+    }
+    function setMenu(open) {
+      dd.classList.toggle('open', open);
+      ddToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) groupToggles.forEach(function (b) { setGroup(b, false); });
+    }
+
+    ddToggle.addEventListener('click', function () {
+      // With a mouse, hovering already opened it, so a click shouldn't immediately close it
+      setMenu(hoverable.matches ? true : !dd.classList.contains('open'));
+    });
+    groupToggles.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        groupToggles.forEach(function (b) { setGroup(b, b === btn && open); });
+      });
+    });
+    dd.addEventListener('mouseenter', function () {
+      if (!hoverable.matches) return;
+      clearTimeout(closeTimer); setMenu(true);
+    });
+    dd.addEventListener('mouseleave', function () {
+      if (!hoverable.matches) return;
+      closeTimer = setTimeout(function () { setMenu(false); }, 200);
+    });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dd.classList.contains('open')) { setMenu(false); ddToggle.focus(); }
+    });
+    dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget) && e.relatedTarget) setMenu(false); });
+    dd.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  }
+
   // Home hero: hovering or focusing a word swaps the image beside it
   var frame = document.getElementById('heroFrame');
   if (frame) {

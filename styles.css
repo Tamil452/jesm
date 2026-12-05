@@ -113,6 +113,42 @@ button,input,select,textarea{font:inherit;color:inherit;}
 }
 @media (min-width:1041px){ .primary .mobile-cta{display:none;} }
 
+/* ---------- SBU dropdown (desktop: floating card, mobile: inline accordion) ---------- */
+.nav-dd{position:relative;}
+.nav-dd-toggle,.dd-group-toggle{
+  display:flex;align-items:center;gap:8px;border:none;background:transparent;cursor:pointer;text-align:left;
+}
+.nav-dd-toggle{padding:8px 12px;border-radius:6px;font-size:.93rem;font-weight:500;color:var(--ink-2);white-space:nowrap;}
+.nav-dd-toggle:hover,.nav-dd.open .nav-dd-toggle{color:var(--ink);background:rgba(22,33,58,.06);}
+.chev{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease;}
+.nav-dd.open > .nav-dd-toggle .chev,.dd-group-toggle[aria-expanded="true"] .chev{transform:rotate(180deg);}
+.nav-dd-panel{
+  display:none;position:absolute;top:calc(100% + 10px);left:0;min-width:320px;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 14px 34px rgba(22,33,58,.14);overflow:hidden;z-index:60;
+}
+.nav-dd-panel::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;}
+.nav-dd.open .nav-dd-panel{display:block;}
+.dd-group + .dd-group{border-top:1px solid var(--line);}
+.dd-group-toggle{width:100%;justify-content:space-between;padding:16px 20px;font-size:1rem;font-weight:500;color:var(--ink);}
+.dd-group-toggle > span{display:flex;align-items:center;gap:10px;}
+.dd-group-toggle:hover{background:rgba(22,33,58,.04);}
+.dd-group-toggle[aria-expanded="true"]{color:var(--c);}
+.dd-sub{padding:0 12px 12px 38px;}
+.dd-sub[hidden]{display:none;}
+.primary .dd-sub a{display:block;padding:7px 10px;font-size:.9rem;font-weight:500;color:var(--ink-2);white-space:normal;line-height:1.35;border-left:2px solid var(--line);border-radius:0 6px 6px 0;}
+.primary .dd-sub a:hover{color:var(--ink);border-left-color:var(--c);background:rgba(22,33,58,.04);}
+.primary .dd-sub a.dd-overview{color:var(--ink);font-weight:600;}
+.primary a.mobile-cta,.primary a.mobile-cta:hover{color:#fff;}
+@media (max-width:1040px){
+  .nav-dd{border-bottom:1px solid var(--line);}
+  .nav-dd-toggle{width:100%;justify-content:space-between;padding:14px 4px;border-radius:0;font-size:1rem;}
+  .nav-dd-toggle:hover,.nav-dd.open .nav-dd-toggle{background:transparent;}
+  .nav-dd-panel{position:static;min-width:0;box-shadow:none;border-radius:8px;margin:0 0 14px;}
+  .nav-dd-panel::before{display:none;}
+  .primary .dd-sub a{padding:10px;border-bottom:none;font-size:.95rem;}
+}
+
 /* ---------- Home hero: the three words are the navigation ---------- */
 .hero{padding:clamp(40px,6vw,72px) 0 clamp(56px,7vw,96px);border-bottom:1px solid var(--line);}
 .hero-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(28px,4vw,56px);align-items:stretch;}
