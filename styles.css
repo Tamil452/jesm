@@ -123,30 +123,32 @@ button,input,select,textarea{font:inherit;color:inherit;}
 .chev{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease;}
 .nav-dd.open > .nav-dd-toggle .chev,.dd-group-toggle[aria-expanded="true"] .chev{transform:rotate(180deg);}
 .nav-dd-panel{
-  display:none;position:absolute;top:calc(100% + 10px);left:0;min-width:320px;
+  display:none;position:absolute;top:calc(100% + 10px);left:0;width:380px;
   background:var(--surface);border:1px solid var(--line);border-radius:10px;
   box-shadow:0 14px 34px rgba(22,33,58,.14);overflow:hidden;z-index:60;
 }
 .nav-dd-panel::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;}
 .nav-dd.open .nav-dd-panel{display:block;}
 .dd-group + .dd-group{border-top:1px solid var(--line);}
-.dd-group-toggle{width:100%;justify-content:space-between;padding:16px 20px;font-size:1rem;font-weight:500;color:var(--ink);}
-.dd-group-toggle > span{display:flex;align-items:center;gap:10px;}
+.dd-group-head{display:flex;align-items:stretch;}
+.primary a.dd-group-link{flex:1;display:flex;align-items:center;gap:10px;padding:16px 8px 16px 20px;border-radius:0;font-size:1rem;font-weight:500;color:var(--ink);white-space:normal;line-height:1.35;}
+.primary a.dd-group-link:hover{background:rgba(22,33,58,.04);color:var(--c);}
+.dd-group-toggle{flex:none;justify-content:center;width:52px;padding:0;color:var(--ink);}
 .dd-group-toggle:hover{background:rgba(22,33,58,.04);}
 .dd-group-toggle[aria-expanded="true"]{color:var(--c);}
 .dd-sub{padding:0 12px 12px 38px;}
 .dd-sub[hidden]{display:none;}
 .primary .dd-sub a{display:block;padding:7px 10px;font-size:.9rem;font-weight:500;color:var(--ink-2);white-space:normal;line-height:1.35;border-left:2px solid var(--line);border-radius:0 6px 6px 0;}
 .primary .dd-sub a:hover{color:var(--ink);border-left-color:var(--c);background:rgba(22,33,58,.04);}
-.primary .dd-sub a.dd-overview{color:var(--ink);font-weight:600;}
 .primary a.mobile-cta,.primary a.mobile-cta:hover{color:#fff;}
 @media (max-width:1040px){
   .nav-dd{border-bottom:1px solid var(--line);}
   .nav-dd-toggle{width:100%;justify-content:space-between;padding:14px 4px;border-radius:0;font-size:1rem;}
   .nav-dd-toggle:hover,.nav-dd.open .nav-dd-toggle{background:transparent;}
-  .nav-dd-panel{position:static;min-width:0;box-shadow:none;border-radius:8px;margin:0 0 14px;}
+  .nav-dd-panel{position:static;width:auto;box-shadow:none;border-radius:8px;margin:0 0 14px;}
   .nav-dd-panel::before{display:none;}
   .primary .dd-sub a{padding:10px;border-bottom:none;font-size:.95rem;}
+  .primary a.dd-group-link{padding:14px 8px 14px 16px;border-bottom:none;}
 }
 
 /* ---------- Home hero: the three words are the navigation ---------- */
